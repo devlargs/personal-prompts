@@ -23,6 +23,7 @@ To get started, simply copy a prompt from the section below and use it as input 
 - [Prompts For Github Project](#prompts-for-github-project)
   - [Analyze Codebase and Create Issues](#analyze-codebase-and-create-issues)
   - [Update Changelog and Set Up Releases](#update-changelog-and-set-up-releases)
+  - [Grammar Check and Find Duplicates](#grammar-check-and-find-duplicates)
 - [Prompts For Web Development](#prompts-for-web-development)
   - [Improve Site SEO](#improve-site-seo)
 
@@ -107,6 +108,51 @@ If a release workflow already exists, leave it alone and just tell me it's there
 
 Print the CHANGELOG.md diff, plus any new workflow file, and stop. Do not commit or push unless I ask.
 ````
+
+### Grammar Check and Find Duplicates
+
+A reusable prompt for fixing grammar and spelling in a repository's human-facing text and finding duplicated content and copy-pasted code.
+
+Must be run from inside the repository you want checked. Nothing else is required.
+
+```
+Grammar check this repository and look for duplicates.
+
+1. Read the rules already in the repo
+
+Check CLAUDE.md, AGENTS.md, CONTRIBUTING.md, and any style guide, lint config, or spell-check config (cspell, Vale, markdownlint). Follow the conventions that exist — British or American spelling, title case or sentence case in headings, Oxford comma or not. If the repo has no stated convention, match whatever the majority of the text already does rather than imposing your own.
+
+2. Work out what counts as prose
+
+Check the text a human reads: README and other markdown docs, CHANGELOG entries, code comments and docstrings, UI strings and translation files, error and log messages shown to users, CLI help text, and commit-facing templates like PR and issue templates.
+
+Skip: generated files, lockfiles, vendored and node_modules code, build output, test fixtures, and anything quoted from an outside source. Never change identifiers, keys, URLs, file paths, code inside code blocks, or the wording of a string that a test or another system matches against.
+
+3. Grammar and spelling
+
+Fix spelling mistakes, typos, wrong verb tense, subject–verb disagreement, missing or doubled words, misused apostrophes, inconsistent capitalization of product and technology names (GitHub, JavaScript, TypeScript, Node.js), and broken punctuation.
+
+Keep the author's voice. Fix what is wrong, not what you would phrase differently. Do not rewrite sentences for style, do not make casual text formal, and do not touch technical jargon, project names, or deliberate informal spellings. If a sentence is grammatical but genuinely unclear, flag it with a suggested rewrite instead of changing it.
+
+4. Duplicates
+
+Look for:
+
+Repeated content — the same paragraph, section, or instruction appearing in more than one doc, entries listed twice in a list or table of contents, and the same changelog bullet in more than one place.
+Repeated keys and entries — duplicate keys in JSON, YAML, and translation files, the same dependency listed twice, and duplicate routes, config entries, or environment variables.
+Copy-pasted code — functions, components, or blocks that are identical or near-identical across files, and constants or strings defined in several places that should share one source.
+Repeated words — "the the", "a a", and similar doubled words.
+
+For each duplicate, say which copy should be kept and why: the most complete, the most recent, or the one the rest of the code already imports. Only remove exact duplicates and duplicate keys yourself, and only when nothing depends on the copy you remove. Near-duplicate code and overlapping docs are a judgment call — report them with a suggested merge rather than merging them.
+
+5. Report before the big edits
+
+Make the unambiguous grammar and spelling fixes directly. Then give me one list, grouped by file, of everything else: unclear sentences with a suggested rewrite, each duplicate with its locations and the copy to keep, and anything you left alone on purpose. Do not pad the list with nitpicks.
+
+6. Show your work
+
+Print the diff and stop. Do not commit or push unless I ask.
+```
 
 ## Prompts For Web Development
 
